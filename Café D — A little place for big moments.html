@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" style="color-scheme: dark;"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Café D — A little place for big moments</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+:root{--cream:#F4F0E7;--green:#203B30;--tan:#D6C4A1;--sun:#F6C94C;--peach:#F2A27B;--bad:#b3341f;--bg:var(--cream);--ink:var(--green);--card:#fffaf0;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17291f;--ink:#F4F0E7;--card:#203B30;--bad:#ff9b85;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bagel Fat One",system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.6rem 1.2rem;background:var(--bg);border-bottom:2px solid var(--ink)}
+.logo{font-family:"Bagel Fat One",sans-serif;font-size:1.6rem;text-decoration:none}
+nav{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}nav a{text-decoration:none;font-weight:700}
+.b,.btn{display:inline-block;border:2px solid var(--ink);background:transparent;color:inherit;font:700 .95rem "DM Sans",sans-serif;padding:.5rem 1.1rem;border-radius:999px;cursor:pointer;text-decoration:none}
+.btn{background:var(--sun);color:#203B30;border-color:#203B30;padding:.8rem 1.4rem;box-shadow:4px 4px 0 #203B30}
+.btn.alt{background:var(--card);color:var(--ink)}.btn[disabled]{opacity:.55;cursor:not-allowed}
+.b.p{background:var(--ink);color:var(--bg)}.b.d{border-color:var(--bad);color:var(--bad)}
+section{padding:4.5rem 1.2rem;max-width:1100px;margin:0 auto}
+.band{background:var(--tan);color:#203B30;max-width:none}.band>.in{max-width:1100px;margin:0 auto;padding:4.5rem 1.2rem}
+.hero{min-height:88vh;display:grid;align-items:center;overflow:hidden;max-width:none;background:var(--green);color:var(--cream);padding:3rem 1.2rem;position:relative}
+.hero-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center;width:100%}
+.hero h1{font-size:clamp(2.6rem,8vw,6rem)}.hero h1 span{display:block}.hero .l2{color:var(--sun)}.hero .l3{color:var(--peach)}
+.hero p{max-width:34ch;color:var(--tan);margin:1.2rem 0 1.6rem}
+.world{max-width:520px;width:100%;justify-self:center}.world svg{width:100%;height:auto;overflow:visible}
+.layer{will-change:transform;transform:translate3d(0,calc(var(--p,0)*var(--s,0)*1px),0)}
+.bob{animation:bob 4s ease-in-out infinite}.b2{animation-delay:-1.3s}.b3{animation-delay:-2.6s}@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+.story{text-align:center}.story h2{font-size:clamp(2.2rem,6vw,4.4rem);max-width:14ch;margin:0 auto 1.2rem}.story p{max-width:46ch;margin:0 auto}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.6rem}.chips span{border:2px solid var(--ink);border-radius:999px;padding:.3rem 1rem;background:var(--card)}
+h2.t{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:.6rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0}.tabs button{font:700 .95rem "DM Sans",sans-serif;padding:.5rem 1.1rem;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#203B30;color:#F4F0E7;border-color:#203B30}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.1rem}
+.item{background:var(--card);color:var(--ink);border:2px solid #203B30;border-radius:22px 22px 22px 6px;padding:1.1rem;display:flex;flex-direction:column;gap:.4rem}
+.item img{width:100%;height:150px;object-fit:cover;border-radius:14px}
+.row{display:flex;justify-content:space-between;gap:.5rem;font-weight:700}
+.tag{font-size:.8rem;border:1.5px dashed currentColor;border-radius:999px;padding:.05rem .6rem;align-self:flex-start}
+.empty{border:2px dashed currentColor;border-radius:18px;padding:1.2rem;background:var(--card);color:var(--ink);max-width:62ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+form{display:grid;gap:.8rem}label{display:grid;gap:.2rem;font-weight:700;font-size:.95rem}
+input,select,textarea{font:inherit;padding:.6rem .8rem;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);max-width:100%}
+.ck{display:flex;gap:.5rem;align-items:center}.ck input{width:auto}
+.msg{min-height:1.4em;font-weight:700}
+table{border-collapse:collapse;width:100%;max-width:420px}td{padding:.4rem .2rem;border-bottom:1.5px dotted currentColor}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.8rem}.gal button{border:2px solid var(--ink);border-radius:16px;padding:0;overflow:hidden;background:none;cursor:pointer}.gal img{width:100%;height:200px;object-fit:cover;display:block}
+footer{background:var(--green);color:var(--cream);padding:4rem 1.2rem 2rem;text-align:center}
+footer .big{font-family:"Bagel Fat One",sans-serif;font-size:clamp(4rem,18vw,11rem);line-height:.9;color:var(--sun)}footer nav{justify-content:center;margin:1.4rem 0}footer small{color:var(--tan)}
+body.qr #home{display:none}#menuPage{display:none}body.qr #menuPage{display:block}body.qr header nav a:not(.keep){display:none}
+dialog{border:2px solid var(--ink);border-radius:18px;background:var(--bg);color:var(--ink);padding:1.4rem}dialog::backdrop{background:rgba(0,0,0,.5)}
+body{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.8' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/></svg>")}
+.band{border-radius:50% 50% 0 0/34px 34px 0 0}
+h2.t::after{content:'';display:block;width:110px;height:10px;margin-top:.5rem;background:radial-gradient(circle,var(--peach) 4px,transparent 5px) 0 0/20px 10px repeat-x}
+.item{transition:transform .2s}.item:hover{transform:rotate(-1deg) translateY(-3px)}
+.mq{overflow:hidden;white-space:nowrap;background:var(--sun);color:#203B30;border-block:2px solid #203B30;font:400 1.3rem 'Bagel Fat One',sans-serif;padding:.45rem 0}.mq span{display:inline-block;padding-left:100%;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-100%)}}
+.scard{position:relative;max-width:380px;border-radius:22px;padding:1.1rem;border:3px solid var(--ci);background:var(--cb);color:var(--ci);box-shadow:6px 6px 0 var(--ci);margin:1rem 0;overflow:hidden}.scard>*{position:relative}.scard::before{content:'';position:absolute;inset:0;opacity:.13;pointer-events:none}
+.scard.dots::before{background:radial-gradient(currentColor 1.6px,transparent 2px) 0 0/14px 14px}.scard.stripes::before{background:repeating-linear-gradient(45deg,currentColor 0 2px,transparent 2px 12px)}.scard.beans::before{background:radial-gradient(ellipse 6px 3px at 7px 5px,currentColor 98%,transparent) 0 0/22px 14px}
+.scard .stamp{border-color:var(--ci)}.scard .stamp.on{background:var(--ci);color:var(--cb)}
+.qty{display:flex;gap:.6rem;align-items:center;margin-top:.3rem}.qty b{min-width:1.5rem;text-align:center}
+#cartBar{position:fixed;left:0;right:0;bottom:0;display:none;gap:.8rem;align-items:center;justify-content:space-between;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom,0px));background:var(--green);color:var(--cream);z-index:30}body.tb #cartBar{display:flex}body.tb #menuPage{padding-bottom:5rem}
+@media print{body>*:not(#adm){display:none!important}#adm{position:static;display:block}#side,#adm .bar,#pane>:not(.gal):not(h2){display:none}}
+@media (prefers-reduced-motion:reduce){.mq span{animation:none;padding-left:0}.item:hover{transform:none}}
+/* admin */
+#adm{display:none;position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--ink);grid-template-columns:230px 1fr;grid-template-rows:auto 1fr;padding-top:env(safe-area-inset-top,0px)}
+#adm.on{display:grid}#adm .bar{grid-column:1/-1;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.6rem 1rem;background:var(--sun);color:#203B30;border-bottom:2px solid #203B30}
+#adm .bar b{margin-right:auto}#adm .bar .b{border-color:#203B30}#adm .bar .b.p{background:#203B30;color:#F4F0E7}
+#side{overflow:auto;border-right:2px solid var(--ink);padding:.6rem;display:flex;flex-direction:column;gap:.3rem}
+#side button{text-align:left;border:0;background:transparent;color:inherit;font:700 .95rem "DM Sans",sans-serif;padding:.5rem .7rem;border-radius:10px;cursor:pointer}#side button[aria-current=true]{background:var(--ink);color:var(--bg)}
+#pane{overflow:auto;padding:1.2rem 1.4rem 5rem;max-width:860px}
+#pane h2{font-size:1.8rem;margin-bottom:.6rem}.box{border:2px solid var(--ink);border-radius:16px;padding:1rem;margin:1rem 0;background:var(--card)}
+.it{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;border:2px solid var(--ink);border-radius:14px;padding:.6rem .8rem;background:var(--card);margin-top:.5rem}.it .n{flex:1;min-width:140px}.it small{display:block;opacity:.8}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.7rem;margin:1rem 0}.stat{border:2px solid var(--ink);border-radius:14px;padding:.8rem;background:var(--card)}.stat b{display:block;font:400 1.9rem "Bagel Fat One",sans-serif}
+.thumb{height:54px;border-radius:8px;display:block;margin-top:.3rem}.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:.4rem;max-width:400px;margin:.8rem 0}.stamp{aspect-ratio:1;border:2px dashed var(--ink);border-radius:50%;display:grid;place-items:center}.stamp.on{background:var(--sun);color:#203B30;border-style:solid}
+.hint{opacity:.8}.warn{color:var(--bad);font-weight:700}
+@media (max-width:760px){.hero-in,.two{grid-template-columns:1fr}.world{max-width:300px}#adm{grid-template-columns:1fr;grid-template-rows:auto auto 1fr}#side{flex-direction:row;border-right:0;border-bottom:2px solid var(--ink);white-space:nowrap}section,.band>.in{padding:3.2rem 1.1rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bob{animation:none}.layer{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo keep" href="#top" id="logo">Café D</a>
+  <nav aria-label="Main"><a href="#story">Our story</a><a href="#menu">Menu</a><a href="#specials">Specials</a><a href="#gallery">Gallery</a><a href="#events">Events</a><a href="#reviews">Reviews</a><a href="#visit">Visit us</a><button class="b keep" id="admBtn" type="button">Admin</button></nav>
+</header>
+
+<main id="home">
+<section class="hero" id="top"><div class="hero-in"><div>
+  <h1><span id="h1"></span><span class="l2" id="h2"></span><span class="l3" id="h3"></span></h1>
+  <p id="statement"></p><a class="btn" href="#menu">See the menu</a> <a class="btn alt" href="#visit">Find us</a></div>
+  <div class="world" aria-hidden="true"><svg viewBox="0 0 400 400">
+   <circle class="layer" style="--s:.05" cx="200" cy="210" r="170" fill="#2c5242"></circle>
+   <g class="layer" style="--s:.12"><g class="bob"><ellipse cx="200" cy="330" rx="110" ry="16" fill="#142a20"></ellipse>
+    <path d="M100 170h200l-18 150q-4 20-24 20h-116q-20 0-24-20z" fill="#F4F0E7" stroke="#142a20" stroke-width="5"></path>
+    <path d="M300 195q58 0 52 40t-62 46" fill="none" stroke="#F4F0E7" stroke-width="16" stroke-linecap="round"></path>
+    <ellipse cx="200" cy="170" rx="100" ry="22" fill="#6b4226" stroke="#142a20" stroke-width="5"></ellipse>
+    <circle cx="165" cy="250" r="10" fill="#142a20"></circle><circle cx="235" cy="250" r="10" fill="#142a20"></circle>
+    <path d="M180 275q20 20 40 0" fill="none" stroke="#142a20" stroke-width="5" stroke-linecap="round"></path>
+    <ellipse cx="145" cy="272" rx="12" ry="7" fill="#F2A27B"></ellipse><ellipse cx="255" cy="272" rx="12" ry="7" fill="#F2A27B"></ellipse>
+    <path d="M170 130q-14-20 0-38M205 125q-14-20 0-38M240 130q-14-20 0-38" fill="none" stroke="#D6C4A1" stroke-width="6" stroke-linecap="round"></path></g></g>
+   <g class="layer" style="--s:.3"><g class="bob b2"><circle cx="78" cy="110" r="46" fill="#F2A27B" stroke="#142a20" stroke-width="5"></circle><circle cx="78" cy="110" r="16" fill="#2c5242" stroke="#142a20" stroke-width="5"></circle></g></g>
+   <g class="layer" style="--s:.45"><g class="bob b3"><path d="M300 70q-34 0-34 26 0 14 10 20v50h64v-50q10-6 10-20 0-26-34-26z" fill="#F6C94C" stroke="#142a20" stroke-width="5"></path><circle cx="288" cy="120" r="5" fill="#142a20"></circle><circle cx="316" cy="120" r="5" fill="#142a20"></circle><path d="M290 138q10 9 22 0" fill="none" stroke="#142a20" stroke-width="4" stroke-linecap="round"></path></g></g>
+  <g class="layer" style="--s:.2"><path d="M40 230l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#F6C94C"></path><path d="M345 300l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#F2A27B"></path></g></svg></div></div></section>
+
+<div class="mq" aria-hidden="true"><span id="mqT"></span></div>
+<section class="story" id="story"><h2 id="storyH"></h2><p id="storyT"></p>
+  <div class="chips"><span>Friends</span><span>Conversations</span><span>Study breaks</span><span>Celebrations</span><span>Shared plates</span></div></section>
+
+<div class="band"><div class="in" id="menu"><h2 class="t">Menu</h2><div class="tabs" id="tabs" role="group" aria-label="Menu categories"></div><div class="grid" id="grid"></div>
+  <p style="margin-top:1.4rem"><a class="btn alt" href="#/menu">Open QR menu page</a></p></div></div>
+
+<section id="specials"><h2 class="t">Specials and offers</h2><div id="spBox"></div></section>
+
+<div class="band"><div class="in" id="gallery"><h2 class="t">Atmosphere</h2><div id="galBox"></div></div></div>
+
+<section id="events"><h2 class="t">Events and celebrations</h2>
+  <div class="two"><div><div id="evBox"></div><p id="peNote"></p></div>
+  <form id="enq" novalidate=""><label>Occasion<select id="fType"></select></label><label>Your name<input id="fName" autocomplete="name"></label>
+   <label>Group size (optional)<input id="fSize" inputmode="numeric"></label><label>Preferred date or occasion<input id="fDate"></label>
+   <label>Message<textarea id="fMsg" rows="3"></textarea></label><button class="btn" type="submit">Continue on WhatsApp</button>
+   <div class="msg" id="enqMsg" role="status"></div><small>This sends an enquiry. It is not a confirmed booking.</small></form></div></section>
+
+<div class="band"><div class="in" id="reviews"><h2 class="t">What people say</h2><div id="revBox"></div></div></div>
+
+<section id="community"><h2 class="t">Good moments happen here</h2><div id="igBox"></div></section>
+
+<div class="band"><div class="in" id="careers"><h2 class="t">Join the team</h2><div id="jobBox"></div></div></div>
+
+<section id="visit"><h2 class="t">Visit us</h2><div class="two"><div><p><strong>Near SRM KTR College</strong></p><p id="addr"></p><p id="locDesc"></p><p><a class="btn alt" id="dirBtn" href="#visit">Get directions</a></p></div>
+  <div><h3 style="font-size:1.4rem;margin-bottom:.5rem">Opening hours</h3><table id="hours"></table><p id="closures"></p></div></div></section>
+</main>
+
+<main id="menuPage" aria-label="Digital menu"><section><h2 class="t" id="menuH">Menu</h2><p id="tbBanner" class="msg"></p><div class="tabs" id="tabs2" role="group" aria-label="Menu categories"></div><div class="grid" id="grid2"></div><p><a href="#top">Back to the website</a></p></section></main>
+
+<footer><div class="big" id="fBig">Café D</div><p id="fTag"></p>
+  <nav aria-label="Footer"><a href="#menu">Menu</a><a href="#visit">Visit</a><a href="#careers">Careers</a><a id="igL" href="#community">Instagram</a><a id="gL" href="#reviews">Google reviews</a><a id="waL" href="#events">WhatsApp</a></nav>
+  <small id="fText"></small></footer>
+
+<div id="cartBar"><span id="cartTxt">Pick items to start your order</span><button class="btn" id="cartSend" type="button">Send order on WhatsApp</button></div>
+<dialog id="gate" aria-labelledby="gt"><form method="dialog" id="gform"><h3 id="gt" style="font-size:1.4rem">Admin access</h3>
+  <label>Enter the code<input id="code" type="password" inputmode="numeric" autocomplete="off"></label>
+  <div class="msg warn" id="gmsg" role="alert"></div><div style="display:flex;gap:.5rem;margin-top:.6rem"><button class="b p" type="submit">Unlock</button><button class="b" type="button" id="gcancel">Cancel</button></div></form></dialog>
+<dialog id="lb"><img id="lbImg" alt="" style="max-width:86vw;max-height:76vh"><p id="lbCap"></p><button class="b" type="button" id="lbX">Close</button></dialog>
+
+<div id="adm" role="dialog" aria-modal="true" aria-label="Admin panel"><div class="bar"><b>Café D admin</b><span id="dirty"></span><button class="b p" id="pub" type="button">Save and publish</button><button class="b" id="admX" type="button">Close</button></div><div id="side"></div><div id="pane"></div></div>
+
+<script type="application/json" id="data">{"s":{"name":"Café D","tagline":"Good food. Good moments. Great memories.","statement":"A little place for big moments.","h1":"Good food.","h2":"Good moments.","h3":"Great memories.","storyH":"A little place for big moments.","storyT":"Meet friends. Talk for hours. Study with a coffee. Celebrate something small, or something big.","cream":"#F4F0E7","green":"#203B30","cardTitle":"Café D stamp card","cardBg":"#F6C94C","cardInk":"#203B30","pattern":"dots","icon":"☕","tplGen":"Hi Café D! I would like to know more about your café.","tplEvent":"Hi Café D! I am interested in enquiring about a private event. Could you share more details?","tplJob":"Hi Café D! I am interested in joining your team. Could you share available opportunities?","wa":"","phone":"","ig":"","igUrl":"","gUrl":"","rating":"","rcount":"","fText":"","addr":"","locDesc":"","dir":"","lat":"","lng":"","h_Monday":"","h_Tuesday":"","h_Wednesday":"","h_Thursday":"","h_Friday":"","h_Saturday":"","h_Sunday":"","closures":"","holidays":"","peTypes":"","peNote":"","goal":"","reward":"","terms":"","tables":""},"categories":[],"items":[],"specials":[],"offers":[],"events":[],"gallery":[],"reviews":[],"jobs":[],"social":[]}</script>
+<script>
+const SHELL="<!DOCTYPE html>\n"+document.documentElement.outerHTML; /* pristine shell, taken before anything renders */
+const $=s=>document.querySelector(s),CODE="0468",STAFF="8640";
+const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const https=u=>/^https:\/\//.test(u||"")?u:"",img=u=>/^(https:\/\/|\/_blob\/)/.test(u||"")?u:"";
+const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+
+/* ---- schema: every admin form is generated from this ---- */
+const SC={
+ categories:{l:"Menu categories",f:[["name","Name"]],d:{}},
+ items:{l:"Menu items",f:[["name","Name"],["cat","Category","ref","categories"],["price","Price (₹)","number"],["desc","Description","area"],["img","Image","img"],["veg","Veg / non-veg","sel",["","Veg","Non-veg"]],["labels","Other labels (comma separated)"],["avail","Available","bool"],["feat","Featured","bool"],["seasonal","Seasonal","bool"],["hidden","Hidden from customers","bool"]],d:{avail:true}},
+ specials:{l:"Seasonal menu and specials",f:[["title","Title"],["desc","Description","area"],["img","Image","img"],["start","Starts","date"],["end","Expires","date"],["active","Active","bool"],["feat","Featured","bool"]],d:{active:true}},
+ offers:{l:"Offers",f:[["title","Title"],["desc","Description","area"],["terms","Terms","area"],["img","Image","img"],["start","Valid from","date"],["end","Valid until","date"],["active","Active","bool"],["feat","Featured","bool"]],d:{active:true}},
+ events:{l:"Events",f:[["title","Title"],["desc","Description","area"],["details","Details","area"],["date","Date","date"],["img","Image","img"],["active","Active","bool"],["feat","Featured","bool"]],d:{active:true}},
+ gallery:{l:"Gallery",f:[["caption","Caption"],["img","Image","img"],["cat","Category","sel",["Atmosphere","Food","Drinks","Events","Community"]],["visible","Visible","bool"]],d:{visible:true}},
+ reviews:{l:"Customer reviews",h:"Only approved, non-hidden reviews appear on the site. Add only real reviews.",f:[["name","Reviewer name"],["text","Review","area"],["rating","Rating (1-5)","number"],["approved","Approved","bool"],["feat","Featured","bool"],["hidden","Hidden","bool"]],d:{}},
+ jobs:{l:"Careers",f:[["title","Role title"],["desc","Description","area"],["details","Role details","area"],["active","Open","bool"]],d:{active:true}},
+ social:{l:"Instagram gallery",h:"Hand-picked images, not a live feed.",f:[["caption","Caption"],["img","Image","img"],["url","Post link (https://)"]],d:{}}
+};
+const SET=[
+ ["Brand and contact",[["name","Brand name"],["tagline","Tagline"],["statement","Brand statement"],["cream","Cream colour","color"],["green","Green colour","color"],["wa","WhatsApp number (digits with country code)"],["phone","Phone number"],["ig","Instagram handle"],["igUrl","Instagram link (https://)"],["gUrl","Google reviews link (https://)"],["rating","Google rating (verified only)"],["rcount","Review count (verified only)"]]],
+ ["Website text",[["h1","Hero line 1"],["h2","Hero line 2"],["h3","Hero line 3"],["storyH","Story headline"],["storyT","Story text","area"],["fText","Footer text (legal placeholders etc.)","area"]]],
+ ["Location",[["addr","Address","area"],["locDesc","Location description","area"],["dir","Directions link (https://)"],["lat","Latitude"],["lng","Longitude"]]],
+ ["Opening hours",[...DAYS.map(d=>["h_"+d,d]),["closures","Temporary closures","area"],["holidays","Holiday and special hours","area"]]],
+ ["Private events and enquiries",[["peTypes","Enquiry types (comma separated)"],["peNote","Availability message","area"],["tplGen","General WhatsApp message","area"],["tplEvent","Event WhatsApp message","area"],["tplJob","Careers WhatsApp message","area"]]],
+ ["Loyalty rules and card design",[["goal","Stamps needed","number"],["reward","Reward name"],["terms","Terms","area"],["cardTitle","Card title"],["cardBg","Card colour","color"],["cardInk","Card ink colour","color"],["pattern","Card pattern","sel",["dots","stripes","beans","plain"]],["icon","Stamp icon","sel",["☕","🍩","🧁","🥐","⭐"]]]]
+];
+const DEFS={name:"Café D",tagline:"Good food. Good moments. Great memories.",statement:"A little place for big moments.",h1:"Good food.",h2:"Good moments.",h3:"Great memories.",storyH:"A little place for big moments.",storyT:"Meet friends. Talk for hours. Study with a coffee. Celebrate something small, or something big.",cream:"#F4F0E7",green:"#203B30",cardTitle:"Café D stamp card",cardBg:"#F6C94C",cardInk:"#203B30",pattern:"dots",icon:"☕",tplGen:"Hi Café D! I would like to know more about your café.",tplEvent:"Hi Café D! I am interested in enquiring about a private event. Could you share more details?",tplJob:"Hi Café D! I am interested in joining your team. Could you share available opportunities?"};
+SET.forEach(g=>g[1].forEach(f=>{if(!(f[0] in DEFS))DEFS[f[0]]=""}));
+let D;try{D=JSON.parse($("#data").textContent)}catch(e){D={}}
+D.s=Object.assign({},DEFS,D.s||{});Object.keys(SC).forEach(k=>D[k]=D[k]||[]);
+const nid=()=>"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const today=new Date().toISOString().slice(0,10);
+const live=x=>x.active&&(!x.end||x.end>=today)&&(!x.start||x.start<=today);
+const waOK=()=>/^\d{8,15}$/.test(D.s.wa),waU=t=>"https://wa.me/"+D.s.wa+"?text="+encodeURIComponent(t);
+function wa(t,m){if(!waOK()){m.textContent="WhatsApp number isn't set up yet. The owner adds it in the admin panel.";return}window.open(waU(t),"_blank","noopener")}
+
+/* ---- public render ---- */
+let curCat=null,TB=0,cart={};
+function cartUI(){const el=$("#cartTxt");if(!el)return;const rows=D.items.filter(i=>cart[i.id]),n=rows.reduce((a,i)=>a+cart[i.id],0),priced=rows.every(i=>i.price!==""&&i.price!=null),tot=rows.reduce((a,i)=>a+cart[i.id]*(+i.price||0),0);el.textContent=n?`Table ${TB}: ${n} item${n>1?"s":""}${priced?" · ₹"+tot:""}`:"Pick items to start your order";$("#cartSend").disabled=!n}
+function menuHTML(tb){const cs=D.categories;if(!cs.some(c=>c.id===curCat))curCat=cs[0]&&cs[0].id;
+ return [cs.map(c=>`<button type="button" aria-pressed="${c.id===curCat}" data-c="${esc(c.id)}">${esc(c.name)}</button>`).join(""),
+ cs.length?(D.items.filter(i=>i.cat===curCat&&!i.hidden).map(i=>`<article class="item">${img(i.img)?`<img src="${esc(img(i.img))}" alt="${esc(i.name)}" loading="lazy">`:""}<div class="row"><span>${esc(i.name)}</span><span>${i.price===""||i.price==null?"Price to be added":"₹"+esc(i.price)}</span></div><div>${esc(i.desc)}</div><div>${[i.veg,i.feat?"Featured":"",i.seasonal?"Seasonal":"",...String(i.labels||"").split(",")].map(x=>x&&x.trim()?`<span class="tag">${esc(x.trim())}</span> `:"").join("")}${i.avail===false?'<span class="tag">Sold out</span>':""}</div>${tb&&TB&&i.avail!==false?`<div class="qty"><button class="b" type="button" data-sub="${esc(i.id)}" aria-label="Remove one ${esc(i.name)}">−</button><b aria-live="polite">${cart[i.id]||0}</b><button class="b p" type="button" data-add="${esc(i.id)}" aria-label="Add one ${esc(i.name)}">+</button></div>`:""}</article>`).join("")||'<div class="empty">No items in this category yet.</div>'):'<div class="empty">The menu is being prepared. Check back soon.</div>']}
+const card=(x,extra)=>`<article class="item">${img(x.img)?`<img src="${esc(img(x.img))}" alt="${esc(x.title||"")}" loading="lazy">`:""}<div class="row"><span>${esc(x.title)}</span></div><div>${esc(x.desc)}</div>${extra||""}</article>`;
+function R(){const s=D.s,r=document.documentElement.style;r.setProperty("--cream",s.cream||"#F4F0E7");r.setProperty("--green",s.green||"#203B30");
+ document.title=s.name+" — "+s.statement;$("#logo").textContent=s.name;$("#fBig").textContent=s.name;$("#fTag").textContent=s.tagline;$("#mqT").textContent=Array(6).fill(s.tagline).join("   ✦   ");
+ $("#h1").textContent=s.h1;$("#h2").textContent=s.h2;$("#h3").textContent=s.h3;$("#statement").textContent=s.statement+" Near SRM KTR College.";$("#storyH").textContent=s.storyH;$("#storyT").textContent=s.storyT;
+ const [t,g]=menuHTML(),[t2,g2]=menuHTML(true);$("#tabs").innerHTML=t;$("#tabs2").innerHTML=t2;$("#grid").innerHTML=g;$("#grid2").innerHTML=g2;cartUI();
+ const sp=D.specials.filter(live),of=D.offers.filter(live);
+ $("#spBox").innerHTML=(sp.length||of.length)?'<div class="grid">'+sp.map(x=>card(x,x.feat?'<span class="tag">Featured</span>':"")).join("")+of.map(x=>card(x,(x.terms?`<small>${esc(x.terms)}</small>`:"")+(x.end?`<small>Valid until ${esc(x.end)}</small>`:""))).join("")+"</div>":'<div class="empty">Nothing on special right now. New specials and offers will appear here.</div>';
+ const gl=D.gallery.filter(x=>x.visible&&img(x.img));
+ $("#galBox").innerHTML=gl.length?'<div class="gal">'+gl.map((x,i)=>`<button type="button" data-g="${i}" aria-label="Open photo: ${esc(x.caption)}"><img src="${esc(img(x.img))}" alt="${esc(x.caption)}" loading="lazy"></button>`).join("")+"</div>":'<div class="empty">Photos of the café will appear here.</div>';
+ const ev=D.events.filter(x=>x.active);$("#evBox").innerHTML=ev.length?'<div class="grid">'+ev.map(x=>card(x,`<small>${esc(x.date)}</small><small>${esc(x.details)}</small>`)).join("")+"</div>":'<div class="empty">No events announced yet. Planning a celebration? Send an enquiry.</div>';
+ $("#peNote").textContent=s.peNote;const ty=String(s.peTypes).split(",").map(x=>x.trim()).filter(Boolean);$("#fType").innerHTML=(ty.length?ty:["Other or not sure"]).map(x=>`<option>${esc(x)}</option>`).join("");
+ const rv=D.reviews.filter(x=>x.approved&&!x.hidden);
+ $("#revBox").innerHTML=(s.rating?`<p><strong>${esc(s.rating)}</strong> on Google${s.rcount?` from ${esc(s.rcount)} reviews`:""}</p>`:"")+(rv.length?'<div class="grid">'+rv.map(x=>`<article class="item"><div>“${esc(x.text)}”</div><div class="row"><span>${esc(x.name)}</span><span>${x.rating?esc(x.rating)+"/5":""}</span></div></article>`).join("")+"</div>":'<div class="empty">Reviews from our guests will appear here.</div>')+(https(s.gUrl)?`<p><a class="btn" href="${esc(s.gUrl)}" rel="noopener">Review us on Google</a></p>`:'<p>Google review link not set yet.</p>');
+ const so=D.social.filter(x=>img(x.img));$("#igBox").innerHTML=(so.length?'<div class="gal">'+so.map(x=>`<a href="${esc(https(x.url)||https(s.igUrl)||"#community")}" rel="noopener" class="item" style="padding:0;overflow:hidden"><img src="${esc(img(x.img))}" alt="${esc(x.caption)}" loading="lazy" style="height:200px;border-radius:0"></a>`).join("")+"</div>":'<div class="empty">Moments from our Instagram will appear here.</div>')+(https(s.igUrl)?`<p><a class="btn alt" href="${esc(s.igUrl)}" rel="noopener">${esc(s.ig||"Follow us on Instagram")}</a></p>`:"");
+ const jb=D.jobs.filter(x=>x.active);$("#jobBox").innerHTML=jb.length?'<div class="grid">'+jb.map((x,i)=>card(x,`<small>${esc(x.details)}</small><button class="b" type="button" data-job="${i}">Apply on WhatsApp</button>`)).join("")+"</div>":'<div class="empty">No open roles right now. <button class="b" type="button" data-job="-1">Ask on WhatsApp</button></div>';
+ $("#addr").textContent=s.addr||"Full address coming soon.";$("#locDesc").textContent=s.locDesc;
+ const dl=https(s.dir)||(s.lat&&s.lng&&/^-?\d+(\.\d+)?$/.test(s.lat)&&/^-?\d+(\.\d+)?$/.test(s.lng)?`https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}`:""),db=$("#dirBtn");
+ if(dl){db.href=dl;db.rel="noopener";db.style.opacity=1;db.textContent="Get directions"}else{db.removeAttribute("rel");db.href="#visit";db.style.opacity=.55;db.textContent="Directions coming soon"}
+ $("#hours").innerHTML=DAYS.map(d=>`<tr><td>${d}</td><td>${esc(s["h_"+d]||"Hours to be added")}</td></tr>`).join("");$("#closures").textContent=[s.closures,s.holidays].filter(Boolean).join(" · ");
+ $("#igL").href=https(s.igUrl)||"#community";$("#gL").href=https(s.gUrl)||"#reviews";$("#fText").textContent=s.fText;}
+
+/* ---- public interactions ---- */
+document.addEventListener("click",e=>{const t=e.target.closest("[data-c]");if(t){curCat=t.dataset.c;R();return}
+ const g=e.target.closest("[data-g]");if(g){const x=D.gallery.filter(y=>y.visible&&img(y.img))[g.dataset.g];$("#lbImg").src=img(x.img);$("#lbImg").alt=x.caption;$("#lbCap").textContent=x.caption;$("#lb").showModal();return}
+ const j=e.target.closest("[data-job]");if(j){const k=+j.dataset.job,x=D.jobs.filter(y=>y.active)[k];wa(D.s.tplJob+(x?" Role: "+x.title:""),$("#enqMsg"));if(!waOK())alert("WhatsApp number isn't set up yet.")}});
+$("#lbX").onclick=()=>$("#lb").close();
+$("#waL").addEventListener("click",e=>{if(waOK()){e.preventDefault();wa(D.s.tplGen,$("#enqMsg"))}});
+$("#enq").addEventListener("submit",e=>{e.preventDefault();const m=$("#enqMsg"),n=$("#fName").value.trim(),z=$("#fSize").value.trim();
+ if(!n){m.textContent="Add your name so we know who to reply to.";$("#fName").focus();return}
+ if(z&&!/^\d{1,3}$/.test(z)){m.textContent="Group size should be a number.";return}
+ m.textContent="";wa(D.s.tplEvent.replace(/ Could you share more details\?$/,"")+` Name: ${n}. Type: ${$("#fType").value}.`+(z?` Group size: ${z}.`:"")+($("#fDate").value?` Date: ${$("#fDate").value}.`:"")+($("#fMsg").value?` ${$("#fMsg").value}`:"")+" Could you share more details?",m);
+ if(waOK())m.textContent="Opening WhatsApp. This is an enquiry, not a confirmed booking."});
+const route=()=>{const h=location.hash,m=h.match(/^#\/t\/(\d{1,3})$/);TB=m?+m[1]:0;if(TB&&D.s.tables&&TB>+D.s.tables)TB=0;document.body.classList.toggle("qr",h==="#/menu"||!!TB);document.body.classList.toggle("tb",!!TB);$("#tbBanner").textContent=TB?`You're ordering from Table ${TB}. Your order is sent to the café on WhatsApp.`:"";$("#menuH").textContent=TB?"Order from your table":"Menu";R()};addEventListener("hashchange",route);route();
+document.addEventListener("click",e=>{const a=e.target.closest("[data-add],[data-sub]");if(!a)return;const k=a.dataset.add||a.dataset.sub;cart[k]=Math.max(0,(cart[k]||0)+(a.dataset.add?1:-1));if(!cart[k])delete cart[k];R()});
+$("#cartSend").onclick=()=>{const rows=D.items.filter(i=>cart[i.id]);if(!rows.length)return;const priced=rows.every(i=>i.price!==""&&i.price!=null),tot=rows.reduce((a,i)=>a+cart[i.id]*(+i.price||0),0);wa(`Hi Café D! New order from Table ${TB}:\n`+rows.map(i=>`${cart[i.id]} x ${i.name}`+(i.price?` (₹${i.price})`:"")).join("\n")+(priced?`\nTotal: ₹${tot}`:""),$("#tbBanner"))};
+const hero=$(".hero");let tk=false;addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{hero.style.setProperty("--p",Math.min(scrollY,hero.offsetHeight));tk=false})},{passive:true});
+
+/* ---- admin gate ---- */
+$("#admBtn").onclick=()=>{$("#code").value="";$("#gmsg").textContent="";$("#gate").showModal();$("#code").focus()};
+$("#gcancel").onclick=()=>$("#gate").close();
+$("#gform").addEventListener("submit",e=>{const c=$("#code").value;if(c===CODE||c===STAFF){role=c===CODE?"owner":"staff";$("#gate").close();openAdm()}else{e.preventDefault();$("#gmsg").textContent="That code isn't right. Try again.";$("#code").select()}});
+
+/* ---- admin panel ---- */
+let tab="dash",E=null,dirty=false,ST=null,stMsg="",role="owner";
+const claudeUse=n=>window.claude&&window.claude.use?window.claude.use(n):Promise.resolve(null);
+const TABS=[["dash","Overview"],...Object.keys(SC).map(k=>[k,SC[k].l]),...SET.map((g,i)=>["s"+i,g[0]]),["qr","QR menu"],["tables","Table QR codes"],["stamps","Stamp card"]];
+function openAdm(){const st=role==="staff";if(st)tab="stamps";$("#pub").style.display=st?"none":"";$("#adm .bar b").textContent=st?"Café D staff":"Café D admin";$("#adm").classList.add("on");document.body.style.overflow="hidden";adm();$("#admX").focus()}
+$("#admX").onclick=()=>{if(dirty&&!confirm("You have changes that are not published yet. Close anyway?"))return;$("#adm").classList.remove("on");document.body.style.overflow=""};
+function mark(){dirty=true;$("#dirty").textContent="Unpublished changes"}
+function fld(f,v){const [k,l,ty,x]=f,id="f_"+k;
+ if(ty==="bool")return `<label class="ck"><input type="checkbox" data-k="${k}" ${v?"checked":""}> ${l}</label>`;
+ if(ty==="area")return `<label>${l}<textarea data-k="${k}" rows="3">${esc(v)}</textarea></label>`;
+ if(ty==="sel")return `<label>${l}<select data-k="${k}">${x.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("")}</select></label>`;
+ if(ty==="ref")return `<label>${l}<select data-k="${k}">${D[x].map(o=>`<option value="${esc(o.id)}" ${o.id===v?"selected":""}>${esc(o.name)}</option>`).join("")}</select></label>`;
+ if(ty==="img")return `<label>${l} (https link or upload)<input data-k="${k}" value="${esc(v)}"></label><button class="b" type="button" data-do="up" data-k="${k}">Upload image</button>${img(v)?`<img class="thumb" src="${esc(img(v))}" alt="">`:""}`;
+ return `<label>${l}<input data-k="${k}" type="${ty==="color"?"color":ty==="date"?"date":"text"}" ${ty==="number"?'inputmode="decimal"':""} value="${esc(v)}"></label>`}
+function read(root,fs){const o={};fs.forEach(f=>{const el=root.querySelector(`[data-k="${f[0]}"]`);o[f[0]]=f[2]==="bool"?el.checked:el.value.trim()});return o}
+function adm(){$("#side").innerHTML=TABS.filter(t=>role==="owner"||t[0]==="stamps").map(([k,l])=>`<button type="button" data-do="tab" data-k="${k}" ${k===tab?'aria-current="true"':""}>${esc(l)}</button>`).join("");
+ const p=$("#pane");
+ if(tab==="stamps"){stPane(p)}else if(tab==="tables"){tblPane(p)}else if(tab==="dash"){const it=D.items,s=D.s;p.innerHTML=`<h2>Overview</h2><div class="stats">${[["Categories",D.categories.length],["Menu items",it.length],["Visible items",it.filter(x=>!x.hidden).length],["Hidden items",it.filter(x=>x.hidden).length],["Active offers",D.offers.filter(live).length],["Active events",D.events.filter(x=>x.active).length],["Reviews to approve",D.reviews.filter(x=>!x.approved).length],["Open roles",D.jobs.filter(x=>x.active).length]].map(([l,v])=>`<div class="stat"><b>${v}</b>${l}</div>`).join("")}</div><h3>Setup status</h3>${[["WhatsApp number",waOK()],["Address",s.addr],["Directions link",s.dir||(s.lat&&s.lng)],["Opening hours",DAYS.some(d=>s["h_"+d])],["Google reviews link",s.gUrl],["Instagram link",s.igUrl],["Loyalty rules",s.goal&&s.reward]].map(([l,ok])=>`<div class="it"><span class="n">${l}</span>${ok?"Set":'<span class="warn">Not set</span>'}</div>`).join("")}`}
+ else if(SC[tab]){const sc=SC[tab],arr=D[tab],it=E&&E.k===tab?(E.id?arr.find(x=>x.id===E.id):Object.assign({},sc.d)):null;
+  p.innerHTML=`<h2>${sc.l}</h2>${sc.h?`<p class="hint">${sc.h}</p>`:""}<button class="b p" type="button" data-do="new">Add new</button>`+(it?`<div class="box" id="frm">${sc.f.map(f=>fld(f,it[f[0]]==null?"":it[f[0]])).join("<br>")}<p><button class="b p" type="button" data-do="save">Save</button> <button class="b" type="button" data-do="cancel">Cancel</button></p><div class="msg warn" id="fm" role="alert"></div></div>`:"")+
+  (arr.length?arr.map((x,i)=>`<div class="it ${x.hidden||x.active===false||x.visible===false?"hid":""}"><span class="n">${esc(x[sc.f[0][0]]||"(untitled)")}<small>${tab==="items"?esc((D.categories.find(c=>c.id===x.cat)||{}).name||"")+" · "+(x.price?"₹"+esc(x.price):"no price")+(x.hidden?" · hidden":"")+(x.avail===false?" · sold out":""):""}${tab==="reviews"?(x.approved?"approved":"waiting for approval"):""}</small></span><button class="b" type="button" data-do="up" data-i="${i}" aria-label="Move up">Up</button><button class="b" type="button" data-do="dn" data-i="${i}" aria-label="Move down">Down</button><button class="b" type="button" data-do="edit" data-id="${x.id}">Edit</button><button class="b d" type="button" data-do="del" data-id="${x.id}">Delete</button></div>`).join(""):'<div class="empty box">Nothing here yet.</div>')}
+ else if(tab[0]==="s"&&SET[+tab.slice(1)]){const g=SET[+tab.slice(1)];p.innerHTML=`<h2>${g[0]}</h2><p class="hint">Changes show on the site preview straight away. Press Save and publish to make them live.</p><div class="box" id="sform">${g[1].map(f=>fld(f,D.s[f[0]])).join("<br>")}</div>`}
+ else if(tab==="qr"){const u=location.href.split("#")[0]+"#/menu";let im="";try{const q=qrcode(0,"M");q.addData(u);q.make();im=q.createDataURL(8)}catch(e){}
+  p.innerHTML=`<h2>QR menu</h2><p>Menu page address:</p><p><code>${esc(u)}</code></p><p><button class="b" type="button" data-do="copy">Copy address</button> <a class="b" href="#/menu" data-do="prev">Preview menu page</a></p>${im?`<img src="${im}" width="220" height="220" alt="QR code for the menu page" style="image-rendering:pixelated;background:#fff;padding:8px">`:"<p>QR image could not load.</p>"}<p class="hint">Press and hold (or right-click) the QR to save it.</p><p class="warn">Do not print this yet. This address is temporary. When the site has its permanent domain, open admin there and generate the final QR.</p>`}
+ else if(tab==="stamps"){const s=D.s,ok=s.goal&&s.reward;p.innerHTML=`<h2>Stamp card</h2><div class="box">${ok?`Rule: ${esc(s.goal)} stamps earns "${esc(s.reward)}".`:"Rewards aren't active yet. Set the rules under Loyalty rules. Stamps can still be recorded."}</div><p class="hint">Customer phone numbers are kept in private storage, never in the public page.</p><label>Customer phone<input id="ph" inputmode="tel" placeholder="Digits only"></label><p><button class="b p" type="button" data-do="find">Find or create</button></p><div class="msg" id="sm" role="status">${esc(stMsg)}</div>`+(ST?`<h3>${esc(ST.p)} · ${ST.n} stamp${ST.n===1?"":"s"}</h3><div class="stamps">${Array.from({length:+s.goal||Math.max(8,ST.n)},(_,i)=>`<div class="stamp ${i<ST.n?"on":""}">${i<ST.n?"☕":""}</div>`).join("")}</div><label>Note (optional)<input id="nt"></label><p><button class="b p" type="button" data-do="plus">Add stamp</button> <button class="b d" type="button" data-do="minus">Remove stamp (error)</button> <button class="b" type="button" data-do="redeem">Redeem and reset</button></p><h3>History</h3>${ST.h.length?ST.h.map(x=>`<div class="it">${esc(x)}</div>`).join(""):'<div class="empty">No activity yet.</div>'}`:"")}}
+function cardHTML(s,n,p,since){const g=+s.goal||Math.max(8,n),ic=s.icon||"☕";return `<div class="scard ${esc(s.pattern||"dots")}" style="--cb:${esc(s.cardBg||"#F6C94C")};--ci:${esc(s.cardInk||"#203B30")}"><div class="row"><b style="font:400 1.4rem 'Bagel Fat One',sans-serif">${esc(s.cardTitle||s.name)}</b><span>${n}/${g}</span></div><div class="stamps">${Array.from({length:g},(_,i)=>`<div class="stamp ${i<n?"on":""}">${i<n?ic:i+1}</div>`).join("")}</div><div class="row"><small>${p?"•••• "+esc(p.slice(-4)):""}</small><small>${since?"Since "+esc(since):""}</small></div>${s.reward?`<small>Reward: ${esc(s.reward)} at ${g} stamps</small>`:""}</div>`}
+function stPane(p){const s=D.s,own=role==="owner";p.innerHTML=`<h2>Stamp card</h2><div class="box">${s.goal&&s.reward?`Rule: ${esc(s.goal)} stamps earns "${esc(s.reward)}".`:"Rewards aren't active yet. The owner sets the rules and card design under Loyalty rules and card design."}</div><p class="hint">Customer numbers are kept in private storage, never in the public page. Saving needs a device signed in to the owner's Claude account.</p><label>Customer phone (with country code)<input id="ph" inputmode="tel" placeholder="e.g. 91XXXXXXXXXX"></label><p><button class="b p" type="button" data-do="find">Find or create</button></p><div class="msg" id="sm" role="status">${esc(stMsg)}</div>`+(ST?`${cardHTML(s,ST.n,ST.p,ST.since)}<label>Note (optional)<input id="nt"></label><p><button class="b p" type="button" data-do="plus">Add one stamp</button> <button class="b d" type="button" data-do="minus">Remove a stamp (error)</button> <button class="b" type="button" data-do="redeem">Redeem and reset</button> <button class="b" type="button" data-do="sendwa">Send card on WhatsApp</button></p><h3>History</h3>${ST.h.length?ST.h.map(x=>`<div class="it">${esc(x)}</div>`).join(""):'<div class="empty">No activity yet.</div>'}`:"")+(own?`<p><button class="b" type="button" data-do="csv">Copy all customers for Google Sheets</button></p>`:"")}
+function tblPane(p){const n=Math.min(60,Math.max(0,+D.s.tables||0)),base=location.href.split("#")[0];let h=`<h2>Table QR codes</h2><div class="box" id="tform"><label>Number of tables<input inputmode="numeric" value="${esc(D.s.tables)}"></label></div><p class="hint">Each table's QR opens the menu with an order button. Orders reach you as WhatsApp messages with the table number. Order counts and daily sales are not tracked.</p><p><button class="b" type="button" data-do="print">Print this page</button></p><p class="warn">Print only after the permanent website address is final.</p><div class="gal">`;for(let i=1;i<=n;i++){let im="";try{const q=qrcode(0,"M");q.addData(base+"#/t/"+i);q.make();im=q.createDataURL(6)}catch(e){}h+=`<div class="box" style="text-align:center"><b>Table ${i}</b><br>${im?`<img src="${im}" alt="QR code for table ${i}" width="150" height="150" style="image-rendering:pixelated;background:#fff;padding:6px">`:""}</div>`}p.innerHTML=h+"</div>"}
+$("#pane").addEventListener("change",e=>{if(e.target.closest("#tform")){D.s.tables=e.target.value.replace(/\D/g,"");mark();R();adm()}});
+$("#pane").addEventListener("input",e=>{const f=e.target.closest("#sform");if(!f||!e.target.dataset.k)return;D.s[e.target.dataset.k]=e.target.type==="checkbox"?e.target.checked:e.target.value;mark();R()});
+async function stSave(){const db=await claudeUse("db");if(!db)throw new Error("Private storage isn't available here");await db.doc("customers/"+ST.p).set({n:ST.n,h:ST.h.slice(0,60),since:ST.since,last:Date.now()})}
+async function stOp(fn){try{fn();await stSave();stMsg=""}catch(e){stMsg=e.message}adm()}
+const nt=()=>{const v=($("#nt")||{}).value;return v&&v.trim()?" ("+v.trim()+")":""},stamp=t=>new Date().toLocaleString()+": "+t+nt();
+$("#adm").addEventListener("click",async e=>{const b=e.target.closest("[data-do]");if(!b)return;const a=b.dataset.do,k=b.dataset.k,i=+b.dataset.i,id=b.dataset.id;
+ if(a==="tab"){tab=k;E=null;adm();return}
+ if(a==="new"){E={k:tab};adm();return}if(a==="edit"){E={k:tab,id};adm();return}if(a==="cancel"){E=null;adm();return}
+ if(a==="up"&&b.dataset.i!=null){const r=D[tab];if(i>0){[r[i-1],r[i]]=[r[i],r[i-1]];mark();R();adm()}return}
+ if(a==="dn"){const r=D[tab];if(i<r.length-1){[r[i+1],r[i]]=[r[i],r[i+1]];mark();R();adm()}return}
+ if(a==="del"){if(!confirm("Delete this? This can't be undone."))return;D[tab]=D[tab].filter(x=>x.id!==id);if(tab==="categories")D.items=D.items.filter(x=>x.cat!==id);mark();R();adm();return}
+ if(a==="save"){const sc=SC[tab],o=read($("#frm"),sc.f),m=$("#fm");
+  if(!o[sc.f[0][0]]){m.textContent="Fill in the "+sc.f[0][1].toLowerCase()+" first.";return}
+  const bad=sc.f.find(f=>f[2]==="number"&&o[f[0]]!==""&&!(Number(o[f[0]])>=0));if(bad){m.textContent=bad[1]+" must be a number.";return}
+  if(tab==="items"&&!o.cat){m.textContent="Add a category first.";return}
+  if(tab==="social"&&o.url&&!https(o.url)){m.textContent="Post link must start with https://";return}
+  if(E.id)Object.assign(D[tab].find(x=>x.id===E.id),o);else D[tab].push(Object.assign({id:nid()},o));E=null;mark();R();adm();return}
+ if(a==="up"&&k){const inp=b.parentElement.parentElement.querySelector(`[data-k="${k}"]`)||document.querySelector(`#pane [data-k="${k}"]`);const asset=await claudeUse("assets");if(!asset){alert("Image upload isn't available for you here. Paste an https image link instead.");return}
+  const fi=document.createElement("input");fi.type="file";fi.accept="image/*";fi.onchange=async()=>{try{const r=await asset.upload(fi.files[0]);inp.value=r.url;inp.dispatchEvent(new Event("input",{bubbles:true}));if(tab[0]==="s"&&tab!=="stamps"&&!SC[tab])adm()}catch(x){alert("Upload failed: "+(x.message||x.code))}};fi.click();return}
+ if(a==="copy"){try{await navigator.clipboard.writeText(location.href.split("#")[0]+"#/menu");b.textContent="Copied"}catch(x){b.textContent="Copy failed"}return}
+ if(a==="prev"){e.preventDefault();$("#admX").click();location.hash="#/menu";return}
+ if(a==="find"){const p=$("#ph").value.replace(/\D/g,"");if(p.length<8||p.length>15){stMsg="Enter a phone number with 8 to 15 digits.";adm();return}
+  try{const db=await claudeUse("db");if(!db)throw new Error("Private storage isn't available here. Stamps need the page owner's account.");const sn=await db.doc("customers/"+p).get(),d=sn.exists?sn.data():{};ST={p,n:+d.n||0,h:d.h||[],since:d.since||new Date().toLocaleDateString()};stMsg=sn.exists?"Customer found.":"New customer record created.";if(!sn.exists)await stSave()}catch(x){stMsg=x.message;ST=null}adm();return}
+ if(a==="print"){window.print();return}
+ if(a==="sendwa"){const g=+D.s.goal||8,ic=D.s.icon||"☕",row=Array.from({length:g},(_,i)=>i<ST.n?ic:"⚪").join(" ");window.open("https://wa.me/"+ST.p+"?text="+encodeURIComponent((D.s.cardTitle||"Café D stamp card")+"\n"+row+"\n"+ST.n+"/"+g+" stamps"+(D.s.reward?"\nReward: "+D.s.reward:"")+"\nThanks for visiting Café D!"),"_blank","noopener");return}
+ if(a==="csv"){try{const db=await claudeUse("db");if(!db)throw 0;const sn=await db.collection("customers").get(),rows=[["Phone","Stamps","Since"],...sn.docs.map(d=>{const x=d.data();return [d.id,x.n||0,x.since||""]})];await navigator.clipboard.writeText(rows.map(r=>r.join("\t")).join("\n"));b.textContent="Copied. Paste into Google Sheets"}catch(x){b.textContent="Couldn't copy"}return}
+ if(a==="plus")return stOp(()=>{if(+D.s.goal&&ST.n>=+D.s.goal)throw new Error("Card is full. Redeem and reset first.");ST.n++;ST.h.unshift(stamp("Added a stamp"))});
+ if(a==="minus")return stOp(()=>{if(ST.n<1)throw new Error("No stamps to remove.");ST.n--;ST.h.unshift(stamp("Removed a stamp (correction)"))});
+ if(a==="redeem")return stOp(()=>{if(!(+D.s.goal&&D.s.reward))throw new Error("Set the loyalty rules before redeeming.");if(ST.n<+D.s.goal)throw new Error("Needs "+D.s.goal+" stamps. Currently "+ST.n+".");ST.n=0;ST.h.unshift(stamp("Redeemed: "+D.s.reward))})});
+$("#pub").onclick=async()=>{const b=$("#pub");try{const a=await claudeUse("artifact");if(!a){alert("Saving isn't available for you on this page. Only the page owner, signed in to Claude, can publish changes.");return}
+ const json=JSON.stringify(D).replace(/</g,"\\u003c"),html=SHELL.replace(/(<script type="application\/json" id="data">)[\s\S]*?(<\/script>)/,(m,x,y)=>x+json+y);
+ b.disabled=true;b.textContent="Publishing…";await a.publish(html);dirty=false}catch(x){alert(x.code==="not_writer"?"Only the page owner can publish changes.":x.code==="conflict"?"Someone else published first. Reload and redo your change.":"Could not publish: "+(x.message||x.code))}finally{b.disabled=false;b.textContent="Save and publish"}};
+R();
+</script></body></html>
